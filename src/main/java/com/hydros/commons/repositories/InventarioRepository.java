@@ -1,0 +1,20 @@
+package com.codemakers.commons.repositories;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.codemakers.commons.entities.InventarioEntity;
+
+/**
+ * @author nicope
+ * @version 1.0
+ * 
+ */
+
+@Repository
+public interface InventarioRepository extends JpaRepository<InventarioEntity, Integer> {
+
+	List<InventarioEntity> findByProducto_Empresa_Id(Integer idEmpresa);
+}
